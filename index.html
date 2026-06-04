@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pradipayan Software Solutions | Simple & Reliable Software Systems</title>
+    <!-- CSS style sheet -->
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      /* Prevent user logo grabbing and right click */
+      .protected-logo {
+        user-select: none;
+        -webkit-user-drag: none;
+        pointer-events: none;
+      }
+      /* Additional helper styles */
+      .bg-grid-pattern {
+        background-size: 30px 30px;
+        background-image: 
+          linear-gradient(to right, rgba(22, 58, 39, 0.02) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(22, 58, 39, 0.02) 1px, transparent 1px);
+      }
+    </style>
+  </head>
+  <body class="bg-white text-[#1C2E24] font-sans antialiased selection:bg-[#EAB308]/20 selection:text-[#1C2E24] overflow-x-hidden min-h-screen custom-scrollbar pb-12">
+
+    <!-- TOP ACCENT LINE -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#1E4D30] via-[#E6A119] to-[#15803D] fixed top-0 left-0 z-50"></div>
+
+    <!-- MAIN NAVBAR HEADER -->
+    <header id="main-header" class="fixed top-1.5 left-0 w-full z-40 transition-all duration-300 py-3 bg-white/95 backdrop-blur-md border-b border-stone-200/60 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        
+        <!-- Brand Logo & Identity (Shielded) -->
+        <a href="#hero" class="flex items-center gap-3 sm:gap-4 group relative select-none">
+          <div class="relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 flex-shrink-0 select-none">
+            <!-- Invisible click blocker shield to prevent downloading, long press, or context menu -->
+            <div class="absolute inset-0 z-30 bg-transparent cursor-pointer" id="logo-overlay" oncontextmenu="return false;"></div>
+            <img 
+              id="company-logo"
+              src="/src/assets/images/Pradipayan_Transp.png" 
+              alt="Pradipayan Logo" 
+              class="w-full h-full object-contain select-none pointer-events-none protected-logo transition-transform duration-500 group-hover:scale-105 bg-transparent"
+              oncontextmenu="return false;"
+              ondragstart="return false;"
+              style="pointer-events: none; -webkit-user-drag: none; user-select: none;"
+            />
+          </div>
+          <div class="flex flex-col font-display">
+            <span class="text-lg sm:text-2xl font-extrabold tracking-wider text-[#1E4D30] leading-none mb-0.5">PRADIPAYAN</span>
+            <span class="text-[10px] sm:text-[12px] uppercase tracking-widest text-[#B45309] font-bold mt-1">Software Solutions</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation: Simple, Compact, Highly readable. Menus will NOT overlap -->
+        <nav class="hidden lg:flex items-center gap-8 xl:gap-10">
+          <a href="#hero" class="nav-link text-xs uppercase font-bold tracking-wider text-[#1E4D30] hover:text-[#B45309] transition-colors duration-200">Home</a>
+          <a href="#solutions" class="nav-link text-xs uppercase font-semibold tracking-wider text-[#4A5D4E] hover:text-[#1E4D30] transition-colors duration-200">Our Products</a>
+          <a href="#about" class="nav-link text-xs uppercase font-semibold tracking-wider text-[#4A5D4E] hover:text-[#1E4D30] transition-colors duration-200">About Us</a>
+          <a href="#contact" class="nav-link text-xs uppercase font-semibold tracking-wider text-[#4A5D4E] hover:text-[#1E4D30] transition-colors duration-200">Contact Us</a>
+        </nav>
+
+        <!-- Right Side CTA: Clean & Professional -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#contact" class="px-5 py-2.5 rounded-lg bg-[#1E4D30] hover:bg-[#153D25] text-white text-xs font-semibold tracking-wider uppercase transition-all duration-150 shadow-sm hover:shadow">
+            Get in touch
+          </a>
+        </div>
+
+        <!-- Mobile & Tablet Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden flex items-center p-2 rounded-lg text-[#1E4D30] hover:bg-[#1E4D30]/5 focus:outline-none" aria-label="Toggle Navigation Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+
+      </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION DROPDOWN (Carefully engineered to never overlap or cause overflow) -->
+    <div id="mobile-nav" class="hidden lg:hidden fixed top-[110px] left-0 w-full bg-white border-b border-stone-200 py-4 px-6 z-30 shadow-md">
+      <div class="flex flex-col gap-3">
+        <a href="#hero" class="mobile-nav-link text-xs uppercase font-bold text-[#1E4D30] py-2">Home</a>
+        <a href="#solutions" class="mobile-nav-link text-xs uppercase font-semibold text-[#4A5D4E] py-2">Our Products</a>
+        <a href="#about" class="mobile-nav-link text-xs uppercase font-semibold text-[#4A5D4E] py-2">About Us</a>
+        <a href="#contact" class="mobile-nav-link text-xs uppercase font-semibold text-[#4A5D4E] py-2">Contact Us</a>
+        <div class="pt-3 border-t border-stone-100 flex flex-col gap-2">
+          <a href="#contact" class="w-full text-center py-2.5 rounded-lg bg-[#1E4D30] text-white text-xs font-bold tracking-wider uppercase">
+            Get in touch
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION (Elegant, corporate, humanized and light theme) -->
+    <section id="hero" class="relative pt-36 sm:pt-44 md:pt-48 pb-16 min-h-[75vh] flex items-center z-10 bg-grid-pattern overflow-hidden bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 text-left flex flex-col items-start">
+            <div class="inline-flex items-center gap-2 bg-[#1E4D30]/5 border border-[#1E4D30]/10 rounded-full px-3,5 py-1 text-[#1E4D30] text-xs font-semibold tracking-wider uppercase mb-5">
+              <span class="w-2 h-2 rounded-full bg-[#E6A119]"></span>
+              Trusted Software partner for businesses
+            </div>
+            
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0D2417] tracking-tight leading-tight">
+              Simple, Reliable Software for <span class="bg-gradient-to-r from-[#1E4D30] to-[#B45309] bg-clip-text text-transparent">Your Business Growth</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-[#4A5D4E] leading-relaxed mt-4 max-w-xl">
+              At <strong class="text-[#1E4D30]">Pradipayan Software Solutions</strong>, we make straightforward, dependable computer software for grocery retailers, farms, and offices. Our systems are incredibly easy to use, run securely without complex IT skills, and even work nicely without internet so your business never stops.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mt-7 w-full sm:w-auto">
+              <a href="#solutions" class="px-6 py-3.5 rounded-lg bg-[#1E4D30] hover:bg-[#153D25] text-white font-semibold text-xs tracking-wider uppercase text-center transition-all duration-150 shadow-sm">
+                Explore Our Products
+              </a>
+              <a href="#contact" class="px-6 py-3.5 rounded-lg bg-white border border-[#1E4D30]/20 text-[#1E4D30] hover:bg-stone-50 font-semibold text-xs tracking-wider uppercase text-center transition-all duration-150">
+                Contact Our Team
+              </a>
+            </div>
+
+            <!-- Sector Row -->
+            <div class="mt-8 pt-6 border-t border-stone-100 w-full">
+              <span class="text-[10px] uppercase tracking-widest text-[#B45309] font-bold block mb-3">HELPING SUCCESSFUL BUSINESSES NATIONWIDE</span>
+              <div class="flex flex-wrap gap-3 sm:gap-4 items-center text-xs text-[#5D6F61] font-medium font-display">
+                <span class="bg-stone-50 px-3 py-1.5 rounded border border-stone-200">Retail Stores & Marts</span>
+                <span class="bg-stone-50 px-3 py-1.5 rounded border border-stone-200">Agro & Poultry Sector</span>
+                <span class="bg-stone-50 px-3 py-1.5 rounded border border-stone-200">Offices & Finance Teams</span>
+                <span class="bg-stone-50 px-3 py-1.5 rounded border border-stone-200">Inventory & Assets Auditing</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Brand Card Layout (Pradipayan Beautiful transparent logo on pure white, high-level look) -->
+          <div class="lg:col-span-5 flex justify-center items-center">
+            <div class="bg-white border border-stone-200/80 p-6 sm:p-8 rounded-2xl shadow-md relative max-w-xs sm:max-w-sm w-full text-center">
+              
+              <!-- Brand Identity Frame (Secure Transparent Logo Display - No grey backgrounds at all) -->
+              <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto bg-transparent flex items-center justify-center p-1 relative select-none">
+                <div class="absolute inset-0 z-20 bg-transparent cursor-pointer" oncontextmenu="return false;"></div>
+                <img 
+                  src="/src/assets/images/Pradipayan_Transp.png" 
+                  alt="Pradipayan Logo Seal" 
+                  class="w-full h-full object-contain protected-logo select-none pointer-events-none bg-transparent"
+                  oncontextmenu="return false;"
+                  ondragstart="return false;"
+                  style="pointer-events: none; -webkit-user-drag: none; user-select: none;"
+                />
+              </div>
+
+              <!-- Brand info -->
+              <div class="text-center mt-4">
+                <h2 class="text-lg font-bold text-[#1E4D30]">PRADIPAYAN</h2>
+                <p class="text-xs text-[#B45309] uppercase tracking-wider font-semibold mt-0.5">Software Solutions Pvt Ltd</p>
+                <p class="text-xs text-[#4A5D4E] mt-3 leading-relaxed">
+                  Dependable business software built to keep your operations active, with or without active internet connections.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-stone-100 grid grid-cols-2 gap-4 text-center">
+                <div>
+                  <div class="text-lg font-bold text-[#1E4D30]">100%</div>
+                  <div class="text-[9px] uppercase tracking-wider text-[#6A7F70] font-semibold mt-0.5">Reliable System</div>
+                </div>
+                <div>
+                  <div class="text-lg font-bold text-[#B45309]">Easy</div>
+                  <div class="text-[9px] uppercase tracking-wider text-[#6A7F70] font-semibold mt-0.5">To Learn & Operate</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS BANNER -->
+    <section class="border-t border-b border-stone-200/60 bg-stone-50/50 py-10 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div class="p-4 sm:p-2">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#1E4D30]">50+</div>
+            <div class="text-[11px] text-[#5D7062] font-semibold uppercase tracking-wider mt-1">Successful Deployments</div>
+          </div>
+          <div class="p-4 sm:p-2 border-t sm:border-t-0 sm:border-l border-stone-200">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#1E4D30]">100%</div>
+            <div class="text-[11px] text-[#5D7062] font-semibold uppercase tracking-wider mt-1">Offline Safety System</div>
+          </div>
+          <div class="p-4 sm:p-2 border-t md:border-t-0 md:border-l border-stone-200">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#B45309]">4 Unique</div>
+            <div class="text-[11px] text-[#5D7062] font-semibold uppercase tracking-wider mt-1">Ready-to-Use Products</div>
+          </div>
+          <div class="p-4 sm:p-2 border-t md:border-t-0 md:border-l border-stone-200">
+            <div class="text-2xl sm:text-3xl font-extrabold text-[#1E4D30]">No IT Skills</div>
+            <div class="text-[11px] text-[#5D7062] font-semibold uppercase tracking-wider mt-1">Required to Run</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLAGSHIP PRODUCTS DESIGN (Grid based, highly clean and modern) -->
+    <section id="solutions" class="py-20 relative z-10 scroll-mt-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold text-[#B45309] uppercase tracking-[0.2em] block">Our Flagship Software Suite</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0D2417] mt-2">
+            Easy, Tailored Software for Your Daily Operations
+          </h2>
+          <div class="w-12 h-1 bg-[#1E4D30] mx-auto mt-3 rounded-full"></div>
+          <p class="text-xs sm:text-sm text-[#4A5D4E] mt-3">
+            Every product is designed with simplicity in mind. No complex terminology, no advanced computer training needed—just reliable tools to manage your everyday work.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- PRODUCT 1: KIRANA PRO -->
+          <div class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#1E4D30]/20 hover:shadow-md transition-all duration-200">
+            <div class="p-6">
+              <div class="flex items-center gap-3.5 pb-4 border-b border-stone-100">
+                <div class="w-10 h-10 rounded-lg bg-[#1E4D30]/10 flex items-center justify-center text-[#1E4D30] shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#0D2417]">Kirana PRO</h3>
+                  <span class="text-xs font-semibold text-[#B45309]">Easy In-Store Billing & GST Software</span>
+                </div>
+              </div>
+              
+              <div class="mt-4">
+                <p class="text-xs text-[#4A5D4E] leading-relaxed mb-4">
+                  A high-speed customer billing and bookkeeping system built specifically for retail grocers, local general stores, and mini-supermarkets.
+                </p>
+                
+                <h4 class="text-xs font-bold text-[#1E4D30] uppercase tracking-wider mb-2">How It Helps Your Store:</h4>
+                <ul class="space-y-2 text-xs text-stone-700">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Works Without Internet:</strong> Keep billing your customers even during electrical power cuts or network failures.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Auto GST Billing:</strong> Automatically calculates CGST and SGST with neat, commercial invoice print layouts.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Khata Book Account:</strong> Record pending customer credit balances and payments with easy local logs.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="p-5 border-t border-stone-100 bg-stone-50/50 flex items-center justify-between">
+              <span class="text-[10px] font-medium text-stone-500">Ideal for grocery shops, wholesale dealers, & mini-marts</span>
+              <a href="#contact" class="text-xs font-bold text-[#1E4D30] hover:text-[#B45309] flex items-center gap-1">
+                Inquire
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- PRODUCT 2: POULTRY LMS 360 -->
+          <div class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#1E4D30]/20 hover:shadow-md transition-all duration-200">
+            <div class="p-6">
+              <div class="flex items-center gap-3.5 pb-4 border-b border-stone-100">
+                <div class="w-10 h-10 rounded-lg bg-[#1E4D30]/10 flex items-center justify-center text-[#1E4D30] shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#0D2417]">Poultry LMS 360</h3>
+                  <span class="text-xs font-semibold text-[#B45309]">Livestock Feeding & Growth Advisory</span>
+                </div>
+              </div>
+              
+              <div class="mt-4">
+                <p class="text-xs text-[#4A5D4E] leading-relaxed mb-4">
+                  An easy-to-use manager for poultry farming. Equips bird caretakers, livestock supervisors, and training heads with practical calculators and advice.
+                </p>
+                
+                <h4 class="text-xs font-bold text-[#1E4D30] uppercase tracking-wider mb-2">How It Helps Your Farm:</h4>
+                <ul class="space-y-2 text-xs text-stone-700">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Feed Calculator:</strong> Instantly check how many kilograms of feed (starter, finisher) your broiler birds require daily.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Water Management:</strong> Get automatic daily water gallon recommendations based on local climate temperatures.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Safety Checklist:</strong> Follow daily step-by-step bio-security routines to protect flock health and grow birds faster.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="p-5 border-t border-stone-100 bg-stone-50/50 flex items-center justify-between">
+              <span class="text-[10px] font-medium text-stone-500">Ideal for bird owners, poultry nurseries, & flock managers</span>
+              <a href="#contact" class="text-xs font-bold text-[#1E4D30] hover:text-[#B45309] flex items-center gap-1">
+                Inquire
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- PRODUCT 3: SMART BILL FLOW -->
+          <div class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#1E4D30]/20 hover:shadow-md transition-all duration-200">
+            <div class="p-6">
+              <div class="flex items-center gap-3.5 pb-4 border-b border-stone-100">
+                <div class="w-10 h-10 rounded-lg bg-[#1E4D30]/10 flex items-center justify-center text-[#1E4D30] shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                    <circle cx="12" cy="12" r="2"></circle>
+                    <path d="M6 12h.01M18 12h.01"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#0D2417]">Smart Bill Flow</h3>
+                  <span class="text-xs font-semibold text-[#B45309]">Paperless Invoice Approval Software</span>
+                </div>
+              </div>
+              
+              <div class="mt-4">
+                <p class="text-xs text-[#4A5D4E] leading-relaxed mb-4">
+                  A neat invoice management system designed for accounting desks and business managers to route receipts without standard paper delays.
+                </p>
+                
+                <h4 class="text-xs font-bold text-[#1E4D30] uppercase tracking-wider mb-2">How It Helps Your Office:</h4>
+                <ul class="space-y-2 text-xs text-stone-700">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Auto Approvals:</strong> Automatically alerts managers or directors to digitally sign vouchers depending on amount.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>No Lost Receipts:</strong> Keep a neat, sorted digital binder of contractor bills, supplier invoices, and receipts.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Smooth Audits:</strong> Track exact historical dates of who uploaded the bill and who approved the payment.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="p-5 border-t border-stone-100 bg-stone-50/50 flex items-center justify-between">
+              <span class="text-[10px] font-medium text-stone-500">Ideal for accounting cells, small business hubs, & offices</span>
+              <a href="#contact" class="text-xs font-bold text-[#1E4D30] hover:text-[#B45309] flex items-center gap-1">
+                Inquire
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- PRODUCT 4: ASSET TRACK HUB -->
+          <div class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#1E4D30]/20 hover:shadow-md transition-all duration-200">
+            <div class="p-6">
+              <div class="flex items-center gap-3.5 pb-4 border-b border-stone-100">
+                <div class="w-10 h-10 rounded-lg bg-[#1E4D30]/10 flex items-center justify-center text-[#1E4D30] shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <path d="M9 9h6v6H9z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-[#0D2417]">Asset Track Hub</h3>
+                  <span class="text-xs font-semibold text-[#B45309]">QR-Sticker Inventory & Machinery Audit</span>
+                </div>
+              </div>
+              
+              <div class="mt-4">
+                <p class="text-xs text-[#4A5D4E] leading-relaxed mb-4">
+                  Industrial-strength equipment manager built to scan and track machinery, transport vehicles, and office assets on any smartphone.
+                </p>
+                
+                <h4 class="text-xs font-bold text-[#1E4D30] uppercase tracking-wider mb-2">How It Helps Your Business:</h4>
+                <ul class="space-y-2 text-xs text-stone-700">
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Phone Scanner:</strong> Scan existing QR physical stickers using your smartphone camera with no extra devices.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Record Location:</strong> Track where tools are stored, who is taking them away, and record dates of return.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#B45309] font-bold shrink-0">✓</span>
+                    <span><strong>Machinery Age:</strong> Automatically calculates item lifetimes, alerting you when physical hardware needs servicing.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            <div class="p-5 border-t border-stone-100 bg-stone-50/50 flex items-center justify-between">
+              <span class="text-[10px] font-medium text-stone-500">Ideal for industrial plants, logistics warehouses, & builders</span>
+              <a href="#contact" class="text-xs font-bold text-[#1E4D30] hover:text-[#B45309] flex items-center gap-1">
+                Inquire
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="playground" class="hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold text-[#1E4D30] uppercase tracking-[0.2em] block">Live Client Calculators</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0D2417] mt-2">
+            Try Our Responsive Product Modules
+          </h2>
+          <div class="w-12 h-1 bg-[#B45309] mx-auto mt-3 rounded-full"></div>
+          <p class="text-xs text-[#5D7062] mt-3">
+            Interact with standard, robust computing structures built into each system. Easily compute retail invoice items with GST taxes, estimate dynamic poultry feed ratios, or draft audit sequences.
+          </p>
+        </div>
+
+        <!-- Compact Interactive Desk Wrapper -->
+        <div class="w-full max-w-4xl mx-auto rounded-xl bg-white border border-[#1E4D30]/10 shadow-sm overflow-hidden flex flex-col">
+          
+          <!-- Desk Tabs Header -->
+          <div class="bg-stone-50 px-4 py-3 flex items-center justify-between border-b border-stone-100 flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 block"></span>
+              <span class="text-xs text-[#1E4D30]/80 font-mono font-bold select-none uppercase tracking-wider">PRADIPAYAN CALCULATOR MODULES</span>
+            </div>
+            
+            <div id="tabs-holder" class="flex flex-wrap gap-1 bg-[#FAF9F5] p-1 border border-stone-100 rounded-lg">
+              <button data-target="kb-sandbox-panel" class="sandbox-tab px-3 py-1.5 font-bold font-display text-[10px] uppercase tracking-wider text-[#1E4D30] bg-white border border-stone-200 rounded-md shadow-xs focus:outline-none transition-all">
+                Kirana POS Calc
+              </button>
+              <button data-target="pl-sandbox-panel" class="sandbox-tab px-3 py-1.5 font-bold font-display text-[10px] uppercase tracking-wider text-[#4A5D4E] hover:text-[#1E4D30] focus:outline-none transition-all">
+                Poultry LMS Feed Est
+              </button>
+              <button data-target="sbf-sandbox-panel" class="sandbox-tab px-3 py-1.5 font-bold font-display text-[10px] uppercase tracking-wider text-[#4A5D4E] hover:text-[#1E4D30] focus:outline-none transition-all">
+                BillFlow Approval
+              </button>
+              <button data-target="ath-sandbox-panel" class="sandbox-tab px-3 py-1.5 font-bold font-display text-[10px] uppercase tracking-wider text-[#4A5D4E] hover:text-[#1E4D30] focus:outline-none transition-all">
+                Asset Auditing Tag
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabs panels -->
+          <div class="p-6 sm:p-8 min-h-[300px] flex flex-col justify-between">
+            
+            <!-- PANEL 1: KIRANA PRO POS SIMULATOR -->
+            <div id="kb-sandbox-panel" class="sandbox-panel block">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- POS actions -->
+                <div class="lg:col-span-7 flex flex-col gap-4">
+                  <div>
+                    <h4 class="text-xs font-extrabold text-[#1E4D30] uppercase tracking-widest font-display flex items-center gap-1.5">
+                      <span>✓</span> IN-STORE GST BILL CALCULATOR (KIRANA PRO)
+                    </h4>
+                    <p class="text-[11px] text-[#5D7062] mt-1 leading-relaxed">
+                      Select standard Indian household groceries, specify quantity parameters, and calculation yields legal GST subcomponents.
+                    </p>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mt-1">
+                    <div class="sm:col-span-7 flex flex-col">
+                      <label class="text-[10px] text-[#4A5D4E] uppercase font-bold mb-1">Product Staple Selected</label>
+                      <select id="kp-prod-select" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-2 px-3 focus:outline-none focus:border-[#1E4D30]">
+                        <!-- Populated by main.ts -->
+                      </select>
+                    </div>
+                    <div class="sm:col-span-3 flex flex-col">
+                      <label class="text-[10px] text-[#4A5D4E] uppercase font-bold mb-1">Quantity</label>
+                      <input type="number" id="kp-qty" value="1" min="1" max="50" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-2 px-3 focus:outline-none focus:border-[#1E4D30] text-center" />
+                    </div>
+                    <div class="sm:col-span-2 flex items-end">
+                      <button id="kp-add-btn" class="w-full bg-[#1E4D30] text-white hover:bg-[#153D25] text-xs font-bold py-2 rounded-lg transition-colors">
+                        ADD
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Checkout Cart table -->
+                  <div class="border border-stone-200/60 rounded-lg bg-[#FAF9F5]/40 overflow-hidden mt-1">
+                    <div class="max-h-[140px] overflow-y-auto custom-scrollbar">
+                      <table class="w-full text-left">
+                        <thead>
+                          <tr class="bg-stone-50 border-b border-stone-150 text-[9px] text-[#5D7062] uppercase font-bold">
+                            <th class="p-2 pl-3">Staple Item</th>
+                            <th class="p-2 text-center">Qty</th>
+                            <th class="p-2 text-right">Unit Price</th>
+                            <th class="p-2 text-right pr-3">Total Value</th>
+                          </tr>
+                        </thead>
+                        <tbody id="kp-cart-body" class="divide-y divide-stone-100">
+                          <tr><td colspan="4" class="p-4 text-center text-xs text-[#5D7062]/60 italic">Your retail calculator is empty. Select item and click ADD above.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <!-- Totals summary table -->
+                    <div class="p-3 bg-stone-50 border-t border-stone-100 flex justify-end">
+                      <div id="kp-total-summary" class="w-64">
+                        <div class="flex justify-between text-xxs text-[#5D7062] mb-1"><span>Subtotal Value:</span><span>₹0.00</span></div>
+                        <div class="flex justify-between text-xxs text-[#5D7062] mb-1"><span>CGST + SGST (18% Component):</span><span>₹0.00</span></div>
+                        <div class="flex justify-between text-xs font-bold text-[#1E4D30] border-t border-stone-200 pt-1 mt-1"><span>Net Bill Invoice Payable:</span><span>₹0.00</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex justify-start">
+                    <button id="kp-checkout-btn" disabled class="px-4 py-2 rounded-lg bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-bold font-display uppercase tracking-wider transition-all disabled:opacity-30 disabled:pointer-events-none">
+                      Generate Customer Invoice
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Invoice simulator Output receipt display -->
+                <div class="lg:col-span-5 flex flex-col justify-center">
+                  <div class="text-[9px] text-[#5D7062]/60 uppercase font-mono tracking-wider text-center mb-1.5 select-none font-bold">Tax Register Print Output</div>
+                  <div id="kp-invoice-receipt" class="min-h-[220px] p-4 rounded-lg border-2 border-dashed border-stone-200 bg-[#FAF9F5] flex items-center justify-center text-center">
+                    <div class="text-xs text-[#5D7062]/50 italic max-w-xs leading-relaxed">
+                      Grocery ledger outputs are updated here instantly. Add staples and tap "Generate Customer Invoice" to preview.
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PANEL 2: POULTRY LMS 360 CALCULATOR -->
+            <div id="pl-sandbox-panel" class="sandbox-panel hidden">
+              <div class="max-w-2xl mx-auto">
+                <h4 class="text-xs font-extrabold text-[#1E4D30] uppercase tracking-widest font-display flex items-center gap-1.5 mb-2">
+                  <span>Advisory</span> Feed Consumption Ratio estimator (Poultry LMS 360)
+                </h4>
+                <p class="text-[11px] text-[#5D7062] leading-relaxed mb-4">
+                  Input active flock count and select growth age index. Computes daily feed consumption metric (KG), estimated weekly supplies in bags, and water targets.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                  <div>
+                    <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Active Flock Bird Count</label>
+                    <input type="number" id="pl-birds" value="1200" min="100" max="50000" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-2.5 px-3 focus:outline-none focus:border-[#1E4D30]" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Life Stage Period</label>
+                    <select id="pl-age" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-2.5 px-3 focus:outline-none focus:border-[#1E4D30]">
+                      <option value="0.045">Broiler Starter Phase (Week 1-2)</option>
+                      <option value="0.085">Broiler Grower Phase (Week 3-4)</option>
+                      <option value="0.125" selected>Broiler Finisher Phase (Week 5-6)</option>
+                      <option value="0.105">Layer Active Laying Phase (Week 18+)</option>
+                    </select>
+                  </div>
+                  <div class="flex items-end">
+                    <button id="pl-calc-btn" class="w-full bg-[#1E4D30] text-white hover:bg-[#153D25] text-xs font-bold py-2.5 rounded-lg transition-colors">
+                      Run Feed Estimate
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Outputs -->
+                <div id="pl-output-metrics" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-[#1C2E24]">
+                  <div class="p-3.5 rounded-lg border border-stone-200/60 bg-[#FAF9F5] text-center">
+                    <span class="text-[9px] uppercase tracking-wider text-[#6A7F70] font-semibold block">DAILY ESTIMATED RATION</span>
+                    <span class="text-lg font-bold text-[#1E4D30] block mt-0.5">150.0 KG</span>
+                    <span class="text-[9px] text-[#5D7062] block mt-0.5">Yields approx 125 grams per bird.</span>
+                  </div>
+                  <div class="p-3.5 rounded-lg border border-stone-200/60 bg-[#FAF9F5] text-center">
+                    <span class="text-[9px] uppercase tracking-wider text-[#6A7F70] font-semibold block">WEEKLY FEED REQUIREMENT</span>
+                    <span class="text-lg font-bold text-[#B45309] block mt-0.5">21 Bags (50kg each)</span>
+                    <span class="text-[9px] text-[#5D7062] block mt-0.5">Estimated total crop: 1,050 KG.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 3: SMART BILL FLOW PROGRESS -->
+            <div id="sbf-sandbox-panel" class="sandbox-panel hidden">
+              <div class="max-w-2xl mx-auto">
+                <h4 class="text-xs font-extrabold text-[#1E4D30] uppercase tracking-widest font-display flex items-center gap-1.5 mb-2">
+                  <span>✓</span> OFFICE PROCUREMENT APPROVAL SIMULATOR (SMART BILL FLOW)
+                </h4>
+                <p class="text-[11px] text-[#5D7062] leading-relaxed mb-4">
+                  Select a vendor and type a procurement billing value (INR). See how the approval engine dynamically routes approval levels with status alerts.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                  <div>
+                    <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Contractor / Vendor</label>
+                    <select id="sbf-vendor" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-2.5 px-3 focus:outline-none focus:border-[#1E4D30]">
+                      <option value="1">Shree Concrete Supply Ltd.</option>
+                      <option value="2">Apex Crop Seeds Consortium</option>
+                      <option value="3">Bengal Gas Utilities India</option>
+                      <option value="4">Pioneer Heavy Logistics</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Total Bill Value (₹)</label>
+                    <input type="number" id="sbf-amount" value="35000" min="500" max="1000000" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-2.5 px-3 focus:outline-none focus:border-[#1E4D30]" />
+                  </div>
+                  <div class="flex items-end">
+                    <button id="sbf-compute-btn" class="w-full bg-[#1E4D30] text-white hover:bg-[#153D25] text-xs font-bold py-2.5 rounded-lg transition-colors">
+                      Route Approval Line
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Simulation Progress Blocks -->
+                <div id="sbf-status-wrapper" class="grid grid-cols-1 gap-2 mt-4">
+                  <div class="p-6 text-center text-xs text-[#5D7062]/50 italic bg-[#FAF9F5] rounded-lg border border-dashed border-stone-200">
+                    Routing logs are updated instantly beneath. Initiate a mock approval trace.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 4: ASSET TRACK HUB SCANNER -->
+            <div id="ath-sandbox-panel" class="sandbox-panel hidden">
+              <div class="max-w-2xl mx-auto text-center">
+                <h4 class="text-xs font-extrabold text-[#1E4D30] uppercase tracking-widest font-display flex items-center justify-center gap-1.5 mb-2">
+                  <span>✓</span> QR EQUIPMENT AUDITING MODULE (ASSET TRACK HUB)
+                </h4>
+                <p class="text-[11px] text-[#5D7062] leading-relaxed mb-4">
+                  Simulate scanning machinery equipment QR stickers inside heavy yards. Decodes parameters, site positions, and logs status checks.
+                </p>
+
+                <div class="flex justify-center mb-5">
+                  <button id="ath-scan-btn" class="px-5 py-3 rounded-lg bg-[#1E4D30] hover:bg-[#153D25] text-white text-xs font-bold tracking-wider uppercase inline-flex items-center gap-2 shadow-sm transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <path d="M9 9h6v6H9z"></path>
+                    </svg>
+                    Simulate Camera Scanner Scan
+                  </button>
+                </div>
+
+                <div id="ath-scan-result" class="min-h-[140px] flex items-center justify-center border-2 border-dashed border-stone-200 rounded-lg p-5 bg-[#FAF9F5]">
+                  <div class="text-xs text-[#5D7062]/50 italic max-w-sm">
+                    Optical scan has not keying. Tap "Simulate Camera Scanner Scan" above to capture mock physical telemetry records.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL ABOUT SECTION -->
+    <section id="about" class="py-16 bg-white relative z-10 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="text-xs font-bold text-[#B45309] uppercase tracking-[0.2em] block">Professional IT Advisory</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0D2417] mt-1.5">
+              Enterprise Grade Softwares Handled Locally
+            </h2>
+            <div class="w-12 h-1 bg-[#1E4D30] my-4 rounded-full"></div>
+            <p class="text-xs sm:text-sm text-[#4A5D4E] leading-relaxed mb-4">
+              Our engineering philosophy focuses entirely on reliability, elegant design, and localized database autonomy. From high-throughput Kirana retail billing with structured CGST components, to remote agricultural flock calculators, every system is designed to avoid network bottleneck friction.
+            </p>
+            <p class="text-xs sm:text-sm text-[#4A5D4E] leading-relaxed">
+              We specialize in offline-first caching drivers and clean responsive layouts, enabling your administrative managers to inspect registries quickly from any smartphone, tablet, or desktop workstation.
+            </p>
+          </div>
+          <div class="bg-[#FAF9F5] p-6 rounded-xl border border-stone-200">
+            <h3 class="text-sm font-extrabold text-[#1E4D30] uppercase tracking-wider mb-4">Pradipayan IT Assurance</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-2.5 text-xs text-[#4A5D4E]">
+                <span class="text-[#B45309] mt-0.5 shrink-0">✓</span>
+                <span><strong>No Unwanted Complexity:</strong> Light, compact, and tidy responsive interfaces built without hacker terminal visuals.</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-xs text-[#4A5D4E]">
+                <span class="text-[#B45309] mt-0.5 shrink-0">✓</span>
+                <span><strong>Local Cache Isolation:</strong> In-built SQLite memory partitions secure your assets and customer billing databases.</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-xs text-[#4A5D4E]">
+                <span class="text-[#B45309] mt-0.5 shrink-0">✓</span>
+                <span><strong>Responsive Menu Safeguards:</strong> Navigations are structured to never overlap or cover user action panels.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INQUIRY FORM SECTION (CSS Grid, Clean white interface, professional feedback) -->
+    <section id="contact" class="py-20 bg-[#FAF9F5] border-t border-stone-200 relative z-10 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          
+          <!-- Contact Copy -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-[#1E4D30] uppercase tracking-[0.2em] block">Business Cooperation</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0D2417] mt-1.5 leading-tight">
+                Submit Your Project Requirement Specifications
+              </h2>
+              <div class="w-12 h-1 bg-[#B45309] mt-3 mb-5 rounded-full"></div>
+              
+              <p class="text-xs sm:text-sm text-[#4A5D4E] leading-relaxed mb-6">
+                Are you looking to install offline billing ledgers, agricultural advisory networks, or automated invoice routing pipelines for your firm? Submit a brief description of your technical constraints. Our software architects will compile a scope evaluation report.
+              </p>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-[#1E4D30]/5 flex items-center justify-center text-[#1E4D30] shrink-0">
+                    <span>✉</span>
+                  </div>
+                  <div>
+                    <span class="text-[9px] uppercase tracking-wider text-[#6A7F70] block font-bold leading-none">BUSINESS EMAIL</span>
+                    <span class="text-xs font-semibold text-[#1C2E24] mt-0.5 block">pradipayansoftwaresolutions@gmail.com</span>
+                  </div>
+                </div>
+                
+                
+              </div>
+            </div>
+
+            <!-- Anti-copy notice at footer of information column -->
+            <div class="mt-8 pt-5 border-t border-stone-200/50 text-[10px] text-[#86958A] leading-relaxed select-none">
+              ⚠️ Attention: Brand assets, corporate logo emblems, and system files hosted on this platform are protected under intellectual property guidelines. Right-clicks, downloading, and manual distribution are monitored and blocked.
+            </div>
+          </div>
+
+          <!-- Contact Form Container -->
+          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-xl border border-stone-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-[#1E4D30] uppercase tracking-wider mb-5">RFP System Intake</h3>
+            
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Representative Name</label>
+                  <input type="text" id="contact-name" placeholder="eg. Amit Sharma" required class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-3 px-3.5 focus:outline-none focus:border-[#1E4D30]" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Company / Firm Name</label>
+                  <input type="text" id="contact-company" placeholder="eg. Sharma Enterprise Ltd." class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-3 px-3.5 focus:outline-none focus:border-[#1E4D30]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Business Email Address</label>
+                  <input type="email" id="contact-email" placeholder="eg. amit@sharma.in" required class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-3 px-3.5 focus:outline-none focus:border-[#1E4D30]" />
+                </div>
+                <div>
+                  <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Target Software Product</label>
+                  <select id="contact-type" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-3 px-3.5 focus:outline-none focus:border-[#1E4D30]">
+                    <option value="Kirana PRO Suite">Kirana PRO (POS Suite)</option>
+                    <option value="Poultry LMS 360">Poultry LMS 360 (Husbandry)</option>
+                    <option value="Smart Bill FlowAP">Smart Bill Flow (Invoicing)</option>
+                    <option value="Asset Track Hub QR">Asset Track Hub (Inventory)</option>
+                    <option value="Custom IT Solutions">Custom Software Integration</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Allocated Budget Bracket (INR)</label>
+                <select id="contact-budget" class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-3 px-3.5 focus:outline-none focus:border-[#1E4D30]">
+                  <option value="2-5 Lakhs">₹2,00,000 - ₹5,00,000</option>
+                  <option value="5-10 Lakhs" selected>₹5,00,000 - ₹10,00,000</option>
+                  <option value="10-25 Lakhs">₹10,00,000 - ₹25,00,000</option>
+                  <option value="25 Lakhs Plus">₹25,00,000 + (Enterprise Custom)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-[10px] text-[#4A5D4E] uppercase font-bold block mb-1">Brief Technical Scope Description</label>
+                <textarea id="contact-message" rows="4" placeholder="Briefly write outline regarding user credentials, target offline branches, and expected sync behaviors..." required class="w-full bg-[#FAF9F5] text-stone-800 text-xs rounded-lg border border-stone-200 py-3 px-3.5 focus:outline-none focus:border-[#1E4D30]"></textarea>
+              </div>
+
+              <!-- Alert Feedback Container -->
+              <div id="form-feedback"></div>
+
+              <div class="flex justify-end pt-2">
+                <button type="submit" id="contact-submit-btn" class="px-6 py-3 rounded-lg bg-[#1E4D30] hover:bg-[#153D25] text-white text-xs font-bold tracking-wider uppercase transition-all duration-150 shadow-sm">
+                  Transmit RFP Proposal
+                </button>
+              </div>
+            </form>
+
+            <!-- Local storage database log viewer (clean and tidy, hidden by default) -->
+            <div class="mt-8 pt-5 border-t border-stone-100 hidden">
+              <div class="flex justify-between items-center flex-wrap gap-2">
+                <button id="toggle-logs-btn" class="text-[10px] font-bold text-[#1E4D30] hover:text-[#B45309] font-display uppercase tracking-wider focus:outline-none">
+                  Show Local Database Storage Logs
+                </button>
+                <button id="clear-logs-btn" class="text-[10px] text-red-600 hover:text-red-800 font-bold uppercase tracking-wider focus:outline-none hidden">
+                  Clear Database
+                </button>
+              </div>
+              
+              <!-- Logs Content container (CSS table responsive) -->
+              <div id="submissions-container" class="hidden mt-4 overflow-x-auto border border-stone-200 rounded-lg bg-[#FAF9F5]">
+                <table class="w-full text-left border-collapse min-w-[500px]">
+                  <thead>
+                    <tr class="bg-stone-50 border-b border-stone-200 text-[9px] text-[#5D7062] uppercase font-bold">
+                      <th class="p-2.5 font-mono">Timestamp</th>
+                      <th class="p-2.5">Name</th>
+                      <th class="p-2.5">Firm</th>
+                      <th class="p-2.5">Email</th>
+                      <th class="p-2.5">Target Product</th>
+                      <th class="p-2.5">Scope Text</th>
+                    </tr>
+                  </thead>
+                  <tbody id="submissions-list" class="divide-y divide-stone-100">
+                    <tr>
+                      <td colspan="6" class="p-4 text-center text-xs text-[#5D7062]/60 italic">No entries in local SQLite mockup storage. Try submitting one.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER DESIGN -->
+    <footer class="border-t border-stone-200 bg-white py-10 text-center relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+       
+
+        <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center text-[11px] text-[#86958A] select-none">
+          <div>
+            &copy; 2026 Pradipayan Software Solutions Private Limited. All Rights Reserved.
+          </div>
+          <div class="flex gap-4">
+            <span>·</span>
+            <span>Terms of Service</span>
+            <span>·</span>
+            <span>Privacy Scheme</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- PRODUCT DETAIL SPECIFICATIONS POPUP MODAL (Highly professional and light theme) -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+      <!-- Darkened transparent backdrop -->
+      <div id="modal-overlay" class="absolute inset-0 bg-[#0A120E]/50 backdrop-blur-xs transition-opacity"></div>
+      
+      <!-- Modal Main Box -->
+      <div class="bg-white border border-stone-200 rounded-xl shadow-xl w-full max-w-2xl overflow-hidden relative z-10 max-h-[90vh] flex flex-col">
+        
+        <!-- Modal Sticky Title Header -->
+        <div class="p-5 bg-stone-50 border-b border-stone-100 flex items-start justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-[#1E4D30]/5 flex items-center justify-center text-[#1E4D30] font-bold text-lg select-none">✓</div>
+            <div>
+              <h3 id="modal-proj-title" class="text-base font-extrabold text-[#0D2417] leading-none">Kirana PRO</h3>
+              <p id="modal-proj-tagline" class="text-[10px] uppercase font-bold tracking-wider text-[#B45309] mt-1.5 leading-none">Offline POS Suite Specifications</p>
+            </div>
+          </div>
+          <button id="modal-close-btn" class="p-1 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 focus:outline-none transition-colors" aria-label="Close Specification Dialog">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Scrollable Modal Body -->
+        <div class="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-5 text-left text-xs text-[#1C2E24]">
+          <div>
+            <span class="text-[9px] uppercase tracking-wider text-[#B45309] font-extrabold block mb-1">Architecture Overview</span>
+            <p id="modal-proj-details" class="text-[#4A5D4E] leading-relaxed">
+              Detailed technical definitions of compiling algorithms and sync state managers.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <span class="text-[9px] uppercase tracking-wider text-[#1E4D30] font-extrabold block mb-2">Core Product Features</span>
+              <ul id="modal-proj-features" class="space-y-1.5">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+            <div>
+              <span class="text-[9px] uppercase tracking-wider text-[#1E4D30] font-extrabold block mb-2">Technical Specification Index</span>
+              <div id="modal-proj-specs" class="space-y-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-stone-50 rounded-lg border border-stone-200">
+            <span class="text-[9px] uppercase tracking-wider text-[#B45309] font-extrabold block mb-1">Operational Impact</span>
+            <p id="modal-proj-impact" class="text-[#4A5D4E] leading-relaxed">
+              Quantifiable field metrics.
+            </p>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="p-4 bg-stone-50 border-t border-stone-100 flex justify-end gap-3.5">
+          <button id="modal-form-shortcut" class="px-4 py-2 bg-[#1E4D30] hover:bg-[#153D25] text-white font-bold rounded-lg text-[11px] uppercase tracking-wider transition-colors shadow-sm">
+            Inquire Technical Integration
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll up back to top anchor -->
+    <button id="scroll-top-btn" class="fixed bottom-6 right-6 z-45 p-3 rounded-full bg-white border border-[#1E4D30]/10 hover:border-[#1E4D30]/20 text-[#1E4D30] hover:text-[#B45309] shadow-md hover:shadow-lg transition-all duration-200 transform translate-y-4 opacity-0 pointer-events-none cursor-pointer focus:outline-none" aria-label="Scroll Back To Top">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+      </svg>
+    </button>
+
+    <!-- Core Script Handler Loader -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
